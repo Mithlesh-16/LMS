@@ -1,8 +1,9 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from 'react'
+import { useLocation, useNavigate } from "react-router-dom";
+import { useEffect } from 'react';
 import HomeLayout from "../../Layouts/HomeLayout";
 import { useSelector } from "react-redux";
 function CourseDescription(){
+    const navigate = useNavigate();
     const {state} = useLocation();
     const {role, data} = useSelector((state) => state.auth);
 
@@ -38,12 +39,16 @@ function CourseDescription(){
                                     {state?.createdBy}
                                 </p>
                             </div>  
-                            {role === "ADMIN" || data?.subscription?.status === "ACTIVE" ? (
-                                <button className="bg-yellow-600 text-xl rounded-md font-bold px-5 py-3 w-full hover: bg-yellow-500 transition-all ease-in-out duration-300">
+                            {role === "ADMIN" || data?.subscription?.status === "active" ? (
+                                <button 
+                                onClick={() => navigate('/course/lectures', {state: {...state}})}
+                                className="cursor-pointer bg-yellow-600 text-xl rounded-md font-bold px-5 py-3 w-full hover: bg-yellow-500 transition-all ease-in-out duration-300">
                                     Watch Lectures
                                 </button>
                             ): (
-                                <button className="bg-yellow-600 text-xl rounded-md font-bold px-5 py-3 w-full hover: bg-yellow-500 transition-all ease-in-out duration-300">
+                                <button
+                                onClick={() => navigate('/checkout')} 
+                                className="bg-yellow-600 text-xl rounded-md font-bold px-5 py-3 w-full hover: bg-yellow-500 transition-all ease-in-out duration-300 cursor-pointer">
                                     Subscribe
                                 </button>
                             )}
