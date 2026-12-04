@@ -22,14 +22,18 @@ router.route("/:id")
     .put(isLoggedIn,
         authorizedRoles('ADMIN'),
         updateCourse)
-    .delete(isLoggedIn,
-        authorizedRoles('ADMIN'),
-        removeCourseLecturesById)
     .post(
         isLoggedIn,
         authorizedRoles('ADMIN'),
         upload.single('lecture'),
         addLecturesToCourseById
+    )
+
+router.route("/:courseId/:lectureId")
+    .delete(
+        isLoggedIn,
+        authorizedRoles("ADMIN"),
+        removeCourseLecturesById
     )
 // router.post("", );
 

@@ -17,7 +17,7 @@ export const getCourseLectures = createAsyncThunk("/course/lecture", async(cid, 
         return (await response)?.data;
     }catch(e){
         toast.error(e?.response?.data?.message);
-        rejectWithValue(e?.response?.data)
+        return rejectWithValue(e?.response?.data)
     }
 })
 
@@ -36,21 +36,22 @@ export const addCourseLecture = createAsyncThunk("/course/lecture/add", async(da
         return (await response)?.data;
     }catch(e){
         toast.error(e?.response?.data?.message);
-        rejectWithValue(e?.response?.data);
+        return rejectWithValue(e?.response?.data);
     }
 })
 
 export const deleteCourseLecture = createAsyncThunk("course/lecture/delete", async(data, {rejectWithValue}) => {
     try{
-        const response = axiosInstance.delete(`/courses/?courseId=${data.courseId}&lectureId=${data.lectureId}`);
+        const response = axiosInstance.delete(`/courses/${data.courseId}/${data.lectureId}`);
         toast.promise(response, {
             loading: "deleting course Lecture",
             success: "Lecture deletion successful",
             error: "Failed to delete the Lecture"
         })
+        return (await response)?.data;
     }catch(e){
-        toast.error(e?.response?.data);
-        rejectWithValue(e?.response?.data);
+        console.log("Backend error:", e?.response?.data);
+        return rejectWithValue(e?.response?.data);
     }
 })
 

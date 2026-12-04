@@ -102,7 +102,8 @@ export const verifySubscription = async(req, res, next) => {
         await user.save();
         res.status(200).json({
             success: true,
-            message: "payment verified successfully"
+            message: "payment verified successfully",
+            user: user
         })
 
     }

@@ -5,7 +5,11 @@ import cloudinary from 'cloudinary'
 
 const getAllCourses = async(req, res, next) => {
     try{
-        const courses = await Course.find({}).select('-lectures');
+        const courses = await Course.find({}).lean();
+
+        console.log("Complete course:", courses);
+        console.log("Keys:", Object.keys(courses));
+        console.log("Lectures:", courses.lectures);
 
         res.status(200).json({
             success: true,
@@ -21,10 +25,13 @@ const getAllCourses = async(req, res, next) => {
 const getLecturesByCourseId = async(req, res, next) => {
     try{
         const {id} = req.params;
-        const lectures = await Course.findById({id});
+        console.log("id: ", id);
+        const course = await Course.findById(id);
+        console.log("lectures: ", course.lectures)
         res.status(200).json({
             success: true,
             message: "Course lectures fetched Successfully",
+            lectures: course.lectures
         })
 
     }catch(e){
@@ -119,39 +126,37 @@ const updateCourse = async(req, res, next) => {
         if(!course){
             return next(new AppError('Course with given id does not Exist', 500));
         }
-
         res.status(200).json({
             success: true,
             message: 'Course Updated Successfully !!',
             course
         })
-
     }catch(e){
         return next(new AppError(e.message, 500));
     }
-
-}   
+}
 
 const removeCourseLecturesById = async(req, res, next) => {
     try{
         const {courseId, lectureId} = req.params;
         const course = await Course.findById(courseId);
+        console.log("course in removeCourseLecturesById: ", course);
 
         if(!course){
             return next(new AppError("Course with given id does not exists ", 500));
         }
 
         const lecture = await Course?.lectures?.findById(lectureId);
-        const lecture_idx = await Course?.lectures?.findIndex((lec) => lec._id.toString() == lectureId);
+        const lecture_idx = await course?.lectures?.findIndex((lec) => lec._id.toString() == lectureId);
         if(lecture_idx === -1) return next(new AppError("Course Lecture given lectureId does not exists", 500));
 
         //removing lecture
         const [removedLecture] = course.lectures.splice(lecture_idx, 1);
         if(removedLecture?.lecture?.public_id){
-            await cloudinary.v2.uploader.destroy(removedLecture?.lecture?.public_id)
+            await cloudinary.v2.uploader.destroy(removedLecture?.lecture?.public_id, {resource_type: "video"})
         }
 
-        course.numberOfLectures(course.lectures.length)
+        course.numberOfLectures = course.lectures.length;
         await course.save();
 
         res.status(200).json({
@@ -218,23 +223,28 @@ const addLecturesToCourseById = async(req, res, next) => {
     if(req.file){
         try{
             const result = await cloudinary.v2.uploader.upload(req.file.path, {
+                resource_type:"video",
                 folder: "lms",
                 height: 400,
                 width: 400,
                 crop: "fill",
-                gravity: "faces"
             })
             if(result){
                 lectureData.lecture.public_id = result.public_id;
                 lectureData.lecture.secure_url = result.secure_url;
             }
         }finally{
-            fs.rm(`../uploads/${req.file.path}`, () => {
-                // console.log("removed the files successfully");
+            // fs.rm(`../uploads/${req.file.path}`, () => {
+            //     // console.log("removed the files successfully");
+            // })
+            fs.rm(req.file.path, (err) => {
+                if(err) console.log(err.message);
             })
         }
     }
-
+    if(!req.file){
+        return next(new AppError("lecture video is required!! ", 400));
+    }
     course.lectures.push(lectureData);
     course.numberOfLectures = course.lectures.length;
     await course.save();

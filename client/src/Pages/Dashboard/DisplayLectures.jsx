@@ -11,12 +11,12 @@ function DisplayLectures(){
     const [curr_video, setCurr_video] = useState(0);
     const lectures = useSelector((state) => state.lecture.Lectures);
     const role = useSelector((state) => state?.auth?.role);
-    console.log("role: ", role);
-    console.log("state: ", state);
-    console.log("lectures: ", lectures);
+    // console.log("role: ", role);
+    // console.log("state: ", state);
+    // console.log("lectures: ", lectures);
 
     async function onLectureDelete(courseId, lectureId){
-        console.log("courseId: ", courseId, " lectureId: ", lectureId);
+        // console.log("courseId: ", courseId, " lectureId: ", lectureId);
         await dispatch(deleteCourseLecture({courseId: courseId, lectureId: lectureId}));
         await getCourseLectures(courseId);
     }
@@ -33,7 +33,7 @@ function DisplayLectures(){
                 <div className="text-center text-2xl font-semibold text-yellow-500">
                     Course Name: {state?.title};
                 </div>
-                {lectures && lectures.length > 0 && <div className="flex justify-center gap-10 w-full">
+                { <div className="flex justify-center gap-10 w-full">
                     {/* left section for playing videos and displaying course details for admin */}
                     <div className="space-y-5 w-[28rem] p-2 rounded-lg shadow-[0_0_10px_black]">
                         <video src={lectures && lectures[curr_video]?.lecture?.secure_url}  
@@ -65,7 +65,7 @@ function DisplayLectures(){
                             {role === "ADMIN" && (
                                 <button 
                                 onClick={() => navigate("/course/addlecture", {state: {...state}})}
-                                className="btn-primary px-2 py-1 rounded-md font-semibold text-sm">
+                                className="btn btn-primary px-2 py-1 rounded-md font-semibold text-sm">
                                     Add New Lecture
                                 </button>
                             )}
@@ -75,15 +75,15 @@ function DisplayLectures(){
                                 <li key={lecture._id} className="space-y-2">
                                     <p className="cursor-pointer" onClick={() => setCurr_video(idx+1)}>
                                         <span>
-                                            {" "} Lecture No.: {idx+1}: {" "}
+                                            {" "} Lecture No - {idx+1}: {" "}
                                         </span>
                                         {lecture?.title}
                                         {/* This is the lectures: {lectures} */}
-                                        This is the title: {lecture?.title}
-                                        this is the lecture id: {lectures[idx]._id};
+                                        {/* This is the title: {lecture?.title} */}
+                                        {/* this is the lecture id: {lectures[idx]._id}; */}
                                     </p>
                                     {role === "ADMIN" && (
-                                        <button onClick={() => onLectureDelete(state?._id, lecture?._id)} className="btn-accent px-2 py-1 rounded-md font-semibold">
+                                        <button onClick={() => onLectureDelete(state?._id, lecture?._id)} className="btn btn-accent px-2 py-1 rounded-md font-semibold">
                                             Delete Lecture
                                         </button>
                                     )}
