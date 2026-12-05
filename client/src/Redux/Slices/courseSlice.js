@@ -20,6 +20,22 @@ export const getAllCourses = createAsyncThunk("/course/get", async () => {
     }
 })
 
+export const deleteCourse = createAsyncThunk("/course/delete", async (id) => {
+    try{
+        const response = axiosInstance.delete(`courses/${id}`);
+        toast.promise(response, {
+            loading: "deleting course...",
+            success: "Courses deleted Successfully", 
+            error: "Failed to delete the courses"
+        })
+        const res = await response;
+        console.log("response in deleteCourse: ", res);
+        return (await response)?.data;
+    }catch(e){
+        toast.error(e?.response?.data?.message);
+    }
+})
+
 export const createNewCourse = createAsyncThunk("/course/create", async(data) => {
     try{
         const formData = new FormData();
@@ -51,8 +67,7 @@ const courseSlice = createSlice({
                 state.courseData = [...action.payload.lectures];
                 // console.log("fulfilled Payload: ", action?.payload.lectures);
             }
-        }
-        )
+        })
     }
 })
 

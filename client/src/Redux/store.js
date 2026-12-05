@@ -3,13 +3,15 @@ import authSliceReducer from './Slices/authSlice'
 import courseSliceReducer from './Slices/courseSlice'
 import RazorpaySliceReducer from './Slices/RazorpaySlice';
 import lectureSliceReducer from './Slices/LectureSlice'
+import statSliceReducer from "./Slices/StatSlice"
 
 const store = configureStore({
     reducer: {
         auth: authSliceReducer,
         course: courseSliceReducer,
         razorpay: RazorpaySliceReducer,
-        lecture: lectureSliceReducer
+        lecture: lectureSliceReducer,
+        stat: statSliceReducer
     },
     devTools: true
 });

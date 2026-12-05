@@ -4,6 +4,7 @@ import cookieParser from 'cookie-parser';
 import morgan from 'morgan';
 import userRoutes from './routes/user.routes.js';
 import courseRoutes from './routes/course.routes.js';
+import adminRoutes from './routes/admin.routes.js'
 import payRoutes from './routes/payment.routes.js';
 import errorMiddleware from './middlewares/error.middleware.js';
 import miscellaneousRoutes from './routes/miscellaneous.routes.js';
@@ -28,6 +29,9 @@ app.use('/api/v1/payments', payRoutes);
 
 //contact
 app.use('/api/v1', miscellaneousRoutes);
+
+//admin
+app.use('/api/v1/admin', adminRoutes);
 
 //routes of 3 modules
 app.all('*', (req, res) => {

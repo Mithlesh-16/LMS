@@ -5,7 +5,9 @@ import cloudinary from 'cloudinary'
 
 const getAllCourses = async(req, res, next) => {
     try{
-        const courses = await Course.find({}).lean();
+        const courses = await Course.find({})
+            .select("-lectures")
+            .lean();
 
         console.log("Complete course:", courses);
         console.log("Keys:", Object.keys(courses));
@@ -259,11 +261,30 @@ const addLecturesToCourseById = async(req, res, next) => {
 
 }
 
+const removeCourseById = async(req, res, next) => {
+    try{
+        const {id} = req.params;
+        const course = await Course.findByIdAndDelete(id);
+        if(!course){
+            return next(new AppError("course not found!!", 404));
+        }
+        
+        res.status(200).json({
+            success: true,
+            message: "course deletion successfull",
+        })
+    }
+    catch(e){
+        return next(new AppError(e.message, 500));
+    }
+}
+
 export {
     getAllCourses,
     getLecturesByCourseId,
     createCourse,
     updateCourse,
     removeCourseLecturesById,
+    removeCourseById,
     addLecturesToCourseById
 }

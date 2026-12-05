@@ -13,7 +13,7 @@ const cookieOptions = {
 }
 
 const registerUser = async (req, res, next) => {
-    const {fullName, email, password, role} = req.body;
+    const {fullName, email, password} = req.body;
     
     if(!fullName || !email || !password){   //input validation
         return next(new AppError('All Fields are Required', 400));
@@ -33,7 +33,7 @@ const registerUser = async (req, res, next) => {
             public_id: "email",
             secure_url: "https://res.cloudinary.com/dqb2i2ca9/image/upload/v1679957893/lms/default_avatar_oqs6u3.png"
         },
-        role
+        role : "USER"
     });
 
     if(!User){

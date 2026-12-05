@@ -18,14 +18,14 @@ function DisplayLectures(){
     async function onLectureDelete(courseId, lectureId){
         // console.log("courseId: ", courseId, " lectureId: ", lectureId);
         await dispatch(deleteCourseLecture({courseId: courseId, lectureId: lectureId}));
-        await getCourseLectures(courseId);
+        await dispatch(getCourseLectures(courseId));
     }
 
     useEffect(() => {
         console.log(state);
         if(!state) navigate('/courses');
         dispatch(getCourseLectures(state?._id))
-    }, []);
+    }, [state?._id, navigate, dispatch]);
 
     return (
         <HomeLayout>
@@ -73,7 +73,7 @@ function DisplayLectures(){
                         {lectures && lectures.map((lecture, idx) => {
                             return (
                                 <li key={lecture._id} className="space-y-2">
-                                    <p className="cursor-pointer" onClick={() => setCurr_video(idx+1)}>
+                                    <p className="cursor-pointer" onClick={() => setCurr_video(idx)}>
                                         <span>
                                             {" "} Lecture No - {idx+1}: {" "}
                                         </span>

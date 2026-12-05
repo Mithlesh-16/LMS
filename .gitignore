@@ -2,12 +2,15 @@
 node_modules/
 vendor/
 
+
 # --- Environment Variables (Secrets) ---
 .env
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
+.env.*
+!.env.example
 
 # --- Build Outputs & Compiled Files ---
 dist/
@@ -24,4 +27,7 @@ __pycache__/
 .DS_Store
 .vscode/
 .idea/
+*.log
+
+uploads/
 *.log

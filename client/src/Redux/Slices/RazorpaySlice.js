@@ -8,7 +8,8 @@ const initialState = {
     isPaymentVerified: false,
     allPayments: {},
     finalMonths: {},
-    monthlySalesRecord: []
+    monthlySalesRecord: [],
+    monthlyRevenueRecord: []
 }
 export const getRazorpayId = createAsyncThunk("/razorpay/getId", async(_, {rejectWithValue}) => {
     try{
@@ -63,6 +64,7 @@ export const cancelCourseBundle = createAsyncThunk("/payments/unsubscribe", asyn
 
 export const getPaymentRecord = createAsyncThunk("/payments/record", async(_, {rejectWithValue}) => {
     try{
+        
         const response = axiosInstance.get("/payments?count=100");
         toast.promise(response, {
             loading: "Getting the payment records",
@@ -100,10 +102,11 @@ const razorpaySlice = createSlice({
             })
             .addCase(getPaymentRecord.fulfilled, (state, action) => {
                 toast.success(action?.payload?.message);
-                state.isPaymentVerified = action?.payload?.success;
+                console.log("action of getPaymentRecord: ", action);
                 state.allPayments = action?.payload?.allPayments;
                 state.finalMonths = action?.payload?.finalMonths;
                 state.monthlySalesRecord = action?.payload?.monthlySalesRecord;
+                state.monthlyRevenueRecord = action?.payload?.monthlyRevenueRecord;
             })
     }
 })
