@@ -50,7 +50,7 @@ export const deleteCourseLecture = createAsyncThunk("course/lecture/delete", asy
         })
         return (await response)?.data;
     }catch(e){
-        console.log("Backend error:", e?.response?.data);
+        // console.log("Backend error:", e?.response?.data);
         return rejectWithValue(e?.response?.data);
     }
 })
@@ -61,15 +61,15 @@ const lectureSlice = createSlice({
     reducers: {},
     extraReducers: (builder) => {
         builder.addCase(getCourseLectures.fulfilled, (state, action) => {
-            console.log(action);
+            // console.log(action);
             state.Lectures = action?.payload?.lectures;
         })
         .addCase(addCourseLecture.fulfilled, (state, action) => {
-            console.log(action)
+            // console.log(action)
             state.Lectures = action?.payload?.course?.lectures;
         })
         .addCase(deleteCourseLecture.fulfilled, (state, action) => {
-            console.log("delete action: ", action);
+            // console.log("delete action: ", action);
             state.Lectures = action?.payload?.course?.lectures;
         })
 

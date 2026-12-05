@@ -6,12 +6,10 @@ import cloudinary from 'cloudinary'
 const getAllCourses = async(req, res, next) => {
     try{
         const courses = await Course.find({})
-            .select("-lectures")
-            .lean();
 
-        console.log("Complete course:", courses);
-        console.log("Keys:", Object.keys(courses));
-        console.log("Lectures:", courses.lectures);
+        // console.log("Complete course:", courses);
+        // console.log("Keys:", Object.keys(courses));
+        // console.log("Lectures:", courses.lectures);
 
         res.status(200).json({
             success: true,
@@ -27,9 +25,9 @@ const getAllCourses = async(req, res, next) => {
 const getLecturesByCourseId = async(req, res, next) => {
     try{
         const {id} = req.params;
-        console.log("id: ", id);
+        // console.log("id: ", id);
         const course = await Course.findById(id);
-        console.log("lectures: ", course.lectures)
+        // console.log("lectures: ", course.lectures)
         res.status(200).json({
             success: true,
             message: "Course lectures fetched Successfully",
@@ -64,9 +62,9 @@ const createCourse = async(req, res, next) => {
         if(!course){
             return next(new AppError("Course could not be created !!", 500));
         }
-        console.log("upto course Creation");
+        // console.log("upto course Creation");
         try{
-            console.log("inside try Block of file uploading");
+            // console.log("inside try Block of file uploading");
 
                 if(req.file){
                 const result = await cloudinary.v2.uploader.upload(req.file.path, {
@@ -81,10 +79,10 @@ const createCourse = async(req, res, next) => {
                 if(result){
                     course.thumbnail.public_id = result.public_id;
                     course.thumbnail.secure_url = result.secure_url;
-                    console.log(result, "inside the result block");
+                    //console.log(result, "inside the result block");
                     //remove file from server
                     fs.rm(`../uploads/${req.file.path}`, (err) => {
-                        console.log("Removed the files successfully");
+                        //console.log("Removed the files successfully");
                     });
                 }
 
@@ -142,7 +140,7 @@ const removeCourseLecturesById = async(req, res, next) => {
     try{
         const {courseId, lectureId} = req.params;
         const course = await Course.findById(courseId);
-        console.log("course in removeCourseLecturesById: ", course);
+        // console.log("course in removeCourseLecturesById: ", course);
 
         if(!course){
             return next(new AppError("Course with given id does not exists ", 500));
@@ -191,7 +189,7 @@ const addLecturesToCourseById = async(req, res, next) => {
         description,
         lecture: {}
     };
-            console.log("inside try Block of file uploading");
+            // console.log("inside try Block of file uploading");
         // Old Implementation
         // if(req.file){
         // const result = await cloudinary.v2.uploader.upload(req.file.path, {
@@ -240,7 +238,7 @@ const addLecturesToCourseById = async(req, res, next) => {
             //     // console.log("removed the files successfully");
             // })
             fs.rm(req.file.path, (err) => {
-                if(err) console.log(err.message);
+                // if(err) console.log(err.message);
             })
         }
     }

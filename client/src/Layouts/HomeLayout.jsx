@@ -29,7 +29,7 @@ function HomeLayout({children}){
         // if(res?.payload?.success)
         const res = await dispatch(logout());
         if(res?.payload?.success) navigate("/");
-        console.log(res);
+        // console.log(res);
     }
     return (
         <>

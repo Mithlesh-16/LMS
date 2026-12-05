@@ -42,7 +42,7 @@ const registerUser = async (req, res, next) => {
 
     //file upload for avatar
     if(req.file){
-        console.log("File Details",req.file);
+        // console.log("File Details",req.file);
         try{
             const result = await cloudinary.v2.uploader.upload(req.file.path, {
                 folder: "lms",
@@ -106,7 +106,7 @@ const loginUser = async (req, res, next) => {
     }
     userExists.password = undefined;
     res.cookie('user_info', token, cookieOptions);
-    console.log(res.cookie.user_info);
+    // console.log(res.cookie.user_info);
     res.status(200).json({
         success: true,
         message: "User Logged in Successfully",
@@ -117,9 +117,9 @@ const loginUser = async (req, res, next) => {
 const getUserProfile = async (req, res, next) => {
     try{
         const userId = req.user.id;
-        console.log(userId);
+        // console.log(userId);
         const users = await user.findById(userId);
-        console.log("user from getUserProfile: ", users);
+        // console.log("user from getUserProfile: ", users);
         res.status(200).json({
             success:true,
             message: "user Details",
@@ -160,7 +160,7 @@ const forgotPassword = async(req, res, next) => {
     const resetPasswordURL = `${process.env.FRONTEND_URL}/reset-password/${resetToken}`;
     const subject = "Reset Your Password";
     const message = `you can reset your password by clicking on the following link: ${resetPasswordURL}`;
-    console.log("Reset Password URL:", resetPasswordURL);
+    // console.log("Reset Password URL:", resetPasswordURL);
 
     try{
         await sendEmail(email, subject, message);
@@ -205,10 +205,10 @@ const resetPassword = async(req, res, next) => {
     User.password = newPassword;
     User.forgotPasswordToken = undefined;
     User.forgotPasswordExpiry = undefined;
-    console.log("Resetting Password to:", newPassword);
+    // console.log("Resetting Password to:", newPassword);
     await User.save();
     User.password = undefined;
-    console.log("User after resetting password:", User);
+    // console.log("User after resetting password:", User);
 
     res.status(200).json({
         success: true,

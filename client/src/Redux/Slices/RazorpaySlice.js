@@ -102,7 +102,7 @@ const razorpaySlice = createSlice({
             })
             .addCase(getPaymentRecord.fulfilled, (state, action) => {
                 toast.success(action?.payload?.message);
-                console.log("action of getPaymentRecord: ", action);
+                // console.log("action of getPaymentRecord: ", action);
                 state.allPayments = action?.payload?.allPayments;
                 state.finalMonths = action?.payload?.finalMonths;
                 state.monthlySalesRecord = action?.payload?.monthlySalesRecord;

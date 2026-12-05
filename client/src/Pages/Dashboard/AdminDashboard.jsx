@@ -27,8 +27,8 @@ function AdminDashboard(){
         dispatch(getPaymentRecord());
     }, [dispatch]);
 
-    console.log("allPayments: ",allPayments, " finalMonths: ", finalMonths, " monthlySalesRecord: ", monthlySalesRecord, " monthlyRevenueRecord: ", monthlyRevenueRecord);
-    console.log(allUsersCount, subscribedCount);
+    // console.log("allPayments: ",allPayments, " finalMonths: ", finalMonths, " monthlySalesRecord: ", monthlySalesRecord, " monthlyRevenueRecord: ", monthlyRevenueRecord);
+    // console.log(allUsersCount, subscribedCount);
     let revenue = 0;
     for(let rev of monthlyRevenueRecord){
         revenue += rev;
@@ -66,10 +66,10 @@ function AdminDashboard(){
     async function onCourseDelete(id){
         if(window.confirm("Are you Sure, You want to delete the course?")){
             const res = await dispatch(deleteCourse(id));
-            console.log("response after deletion: ", res);
+            // console.log("response after deletion: ", res);
             if(res?.payload?.success){
                 const res = await dispatch(getAllCourses());
-                console.log("response after getAllCourses (called after deleting course", res);
+                // console.log("response after getAllCourses (called after deleting course", res);
             }
         }
     }

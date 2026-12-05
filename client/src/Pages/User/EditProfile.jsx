@@ -13,7 +13,7 @@ function EditProfile() {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const userData = useSelector((state) => state?.auth?.data)
-    console.log("userData: ",userData);
+    // console.log("userData: ",userData);
     const [data, setData] = useState({
         previewImage: userData?.avatar?.secure_url,
         fullName: "",
@@ -62,7 +62,7 @@ function EditProfile() {
         formData.append("userId", data.userId);
         
         const response = await dispatch(updateProfile(formData));
-        console.log("response: ", response);
+        // console.log("response: ", response);
         if(response?.payload?.success){
             navigate(-1);
         }

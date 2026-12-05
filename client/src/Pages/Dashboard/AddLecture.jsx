@@ -26,7 +26,7 @@ function AddLecture(){
     function handleVideoUpload(e) {
         const video = e.target.files[0];
         const source = window.URL.createObjectURL(video);
-        console.log("source: ", source);
+        // console.log("source: ", source);
         setUserInput({
             ...userInput,
             lecture: video,

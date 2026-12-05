@@ -29,7 +29,7 @@ export const deleteCourse = createAsyncThunk("/course/delete", async (id) => {
             error: "Failed to delete the courses"
         })
         const res = await response;
-        console.log("response in deleteCourse: ", res);
+        // console.log("response in deleteCourse: ", res);
         return (await response)?.data;
     }catch(e){
         toast.error(e?.response?.data?.message);

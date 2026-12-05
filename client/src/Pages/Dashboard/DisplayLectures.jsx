@@ -22,7 +22,7 @@ function DisplayLectures(){
     }
 
     useEffect(() => {
-        console.log(state);
+        // console.log(state);
         if(!state) navigate('/courses');
         dispatch(getCourseLectures(state?._id))
     }, [state?._id, navigate, dispatch]);
@@ -31,7 +31,7 @@ function DisplayLectures(){
         <HomeLayout>
             <div className="flex flex-col gap-10 items-center justify-center min-h-[90vh] py-10 text-white mx-[5%]">
                 <div className="text-center text-2xl font-semibold text-yellow-500">
-                    Course Name: {state?.title};
+                    Course Name: {state?.title}
                 </div>
                 { <div className="flex justify-center gap-10 w-full">
                     {/* left section for playing videos and displaying course details for admin */}

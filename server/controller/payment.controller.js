@@ -202,7 +202,7 @@ export const cancelSubscription = async(req, res, next) => {
         const subscription = await razorpay.subscriptions.cancel(
             subscriptionId
         )
-        console.log("subscription: ", subscription);
+        // console.log("subscription: ", subscription);
         user.subscription.status = subscription.status;
         await user.save();
 

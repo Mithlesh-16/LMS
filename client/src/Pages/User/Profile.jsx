@@ -15,10 +15,10 @@ function Profile(){
             toast.error("Already Cancelled !!")
             return;
         }
-        console.log("userData: ", userData);
+        // console.log("userData: ", userData);
         await dispatch(cancelCourseBundle());
         const updatedUser = await dispatch(getUserData());
-        console.log("new userData fetched: ", updatedUser);
+        // console.log("new userData fetched: ", updatedUser);
         navigate("/");
     }
 

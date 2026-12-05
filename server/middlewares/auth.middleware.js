@@ -32,7 +32,7 @@ const authorizedRoles = (...roles) => async(req, res, next) =>{
 
 const authorizedSubscriber = async(req, res, next) => {
     const updatedUser = await user.findById(req.user.id);
-    console.log("updatedUser: ", updatedUser);
+    // console.log("updatedUser: ", updatedUser);
     if(updatedUser.role != "ADMIN" && updatedUser.subscription.status != "active"){
         return next(
             new AppError("Please Subscribe to access this course !!", 400)

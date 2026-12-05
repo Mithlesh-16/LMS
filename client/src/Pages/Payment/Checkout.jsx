@@ -57,7 +57,7 @@ function Checkout(){
 
                 if(res?.payload?.success){
                     const res = await dispatch(getUserData());
-                    console.log("response after buying subscription: ", res);
+                    // console.log("response after buying subscription: ", res);
                     navigate("/checkout/success")
                 }else{
                     navigate("/checkout/fail")
